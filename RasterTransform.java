@@ -1,4 +1,4 @@
-
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
@@ -128,9 +128,25 @@ public class RasterTransform {
 		);
 	}
 
+	public static BufferedImage centerImage(BufferedImage image, int width, int height) {
+	    BufferedImage canvas = new BufferedImage(
+	        width, height, BufferedImage.TYPE_INT_ARGB
+	    );
+
+	    Graphics2D g = canvas.createGraphics();
+
+	    int x = (width - image.getWidth()) / 2;
+	    int y = (height - image.getHeight()) / 2;
+
+	    g.drawImage(image, x, y, null);
+	    g.dispose();
+
+	    return canvas;
+}
+
 	/**
-	 * Loads an image, applies a sample transformation, and saves the result.
-	 * Currently used to test the image transformation functionality.
+	 * Runs the program.
+	 * Currently used to generate frames for a slideshow.
 	 *
 	 * @param args command-line arguments (unused)
 	 * @throws IOException if the image cannot be read or the output cannot be written
@@ -138,10 +154,52 @@ public class RasterTransform {
 	public static void main(String[] args) throws IOException {
 		BufferedImage original = ImageIO.read(new File("original.png"));
 
-		TransformationMatrix transformation = TransformationMatrix.scaleY(2);
-		
+	
 
-		BufferedImage output = transform(original, transformation);
-		ImageIO.write(output, "png", new File("output.png"));
+		BufferedImage current = original;
+
+		// Original
+		ImageIO.write(current, "png", new File("frame0.png"));
+
+		// Scale by 1.5
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.scaleXY(1.5));
+		ImageIO.write(current, "png", new File("frame1.png"));
+
+		// Rotate 45 degrees
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.rotateCounter(Math.toRadians(45)));
+		ImageIO.write(current, "png", new File("frame2.png"));
+
+		// Apply X shear
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.shearX(0.3));
+		ImageIO.write(current, "png", new File("frame3.png"));
+
+		// Reflect over the Y-axis
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.reflectX());
+		ImageIO.write(current, "png", new File("frame4.png"));
+
+		// Scale down
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.scaleXY(0.5));
+		ImageIO.write(current, "png", new File("frame5.png"));
+
+		// Rotate clockwise 90 degrees
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.rotateClockwise(Math.toRadians(90)));
+		ImageIO.write(current, "png", new File("frame6.png"));
+
+		// Apply Y-direction shear
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.shearY(0.3));
+		ImageIO.write(current, "png", new File("frame7.png"));
+
+		// Reflect over the X-axis
+		current = RasterTransform.transform(current,
+		    TransformationMatrix.reflectY());
+		ImageIO.write(current, "png", new File("frame8.png"));
+
 	}
 }

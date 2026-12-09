@@ -74,7 +74,7 @@ public class TransformationMatrix {
 
 
 	/**
-	 * Generates a transformation matrix that reflects an image over the y-axis.
+	 * Generates a transformation matrix that reflects an image vertically, over the x-axis.
 	 * 
 	 * @return a new TransformationMatrix containing the reflection.
 	 */
@@ -88,7 +88,7 @@ public class TransformationMatrix {
 	}
 
 	/**
-	 * Generates a transformation matrix that reflects an image over the x-axis.
+	 * Generates a transformation matrix that reflects an image horizontally, over the y-axis.
 	 * 
 	 * @return a new TransformationMatrix containing the reflection
 	 */
@@ -138,8 +138,8 @@ public class TransformationMatrix {
 	public static TransformationMatrix reflectMX(double m) {
 		m = -m;
 		double[][] matrix = {
-			{(Math.pow(m, 2) - 1)/(Math.pow(m, 2) + 1), (2 * m)/(Math.pow(m, 2) + 1), 0},
-			{2 * m/(Math.pow(m, 2) + 1), (1 - Math.pow(m, 2))/(Math.pow(m, 2) + 1), 0},
+			{(1 - m * m )/(m * m + 1), (2 * m)/(m * m + 1), 0},
+			{2 * m/(m * m + 1), (m * m - 1)/(m * m + 1), 0},
 			{0, 0, 1}
 		};
 		return new TransformationMatrix(matrix);
